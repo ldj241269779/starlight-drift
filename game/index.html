@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Starlight Drift — Echoes of the Veil</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <header id="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        <div>
+          <h1>Starlight Drift</h1>
+          <p class="subtitle">Echoes of the Veil</p>
+        </div>
+      </div>
+      <div id="hud" aria-label="Ship status">
+        <div class="meter">
+          <label for="fuelBar">Fuel <span id="fuelText">100</span></label>
+          <div class="bar"><div id="fuelBar" class="fill fuel"></div></div>
+        </div>
+        <div class="meter">
+          <label for="hullBar">Hull <span id="hullText">100</span></label>
+          <div class="bar"><div id="hullBar" class="fill hull"></div></div>
+        </div>
+        <div class="stat"><span class="stat-label">Sites</span><strong id="shardText">0 / 7</strong></div>
+        <div class="stat"><span class="stat-label">Score</span><strong id="scoreText">0</strong></div>
+        <div class="stat"><span class="stat-label">Time</span><strong id="timeText">0:00</strong></div>
+        <button id="muteBtn" type="button" title="Mute / unmute (M)">🔊 Sound</button>
+        <button id="pauseBtn" type="button" title="Pause (P)">⏸ Pause</button>
+      </div>
+    </header>
+
+    <main id="layout">
+      <section id="stage">
+        <canvas id="game" width="960" height="640" aria-label="Starlight Drift game canvas"></canvas>
+
+        <div id="prompt" class="hidden" role="status"></div>
+
+        <div id="overlay">
+          <div class="panel">
+            <p class="kicker">A tiny expedition beyond the Lantern Dock</p>
+            <h2 id="overlayTitle">Find all 7 lost sites.<br>Then come home.</h2>
+            <p id="overlayText">
+              The Veil swallowed seven survey sites a generation ago. Pilot the little
+              survey ship <em>Pale Moth</em>, chart every site, mind your fuel, and dock
+              back at Lantern Dock before the dark minds you instead.
+            </p>
+            <ul class="controls">
+              <li><b>W / ↑</b> thrust &nbsp; <b>A D / ← →</b> turn &nbsp; <b>S / ↓</b> brake</li>
+              <li><b>Mouse</b> aim &nbsp; <b>Click / Space</b> fire blaster</li>
+              <li><b>E</b> scan / dock when the ring lights up</li>
+              <li><b>Shift</b> boost ( thirsty! ) &nbsp; <b>P</b> pause &nbsp; <b>M</b> mute</li>
+            </ul>
+            <p class="tip">Shoot the grey tumblers for salvage fuel. Stay out of the purple
+              Murmuring Nebula — it chews hull. Yellow canisters are free fuel, if you can reach them.</p>
+            <button id="startBtn" type="button" class="big">▶ &nbsp;Launch the Pale Moth</button>
+          </div>
+        </div>
+      </section>
+
+      <aside id="side">
+        <h2>Discovery Log</h2>
+        <p id="objective">Objective: chart 0 of 7 sites, then return to Lantern Dock.</p>
+        <ol id="log" aria-live="polite">
+          <li class="log-system">Log open. The Veil is quiet — for now.</li>
+        </ol>
+        <h3>Chart</h3>
+        <canvas id="minimap" width="248" height="186" aria-label="Minimap"></canvas>
+        <p class="legend">
+          <span class="dot dot-you"></span> you &nbsp;
+          <span class="dot dot-site"></span> site &nbsp;
+          <span class="dot dot-found"></span> charted &nbsp;
+          <span class="dot dot-home"></span> Lantern Dock
+        </p>
+        <h3>Sites of the Veil</h3>
+        <ul id="siteList"></ul>
+      </aside>
+    </main>
+
+    <footer>
+      <span>Starlight Drift — an original little game. No ships, names, art or sounds were borrowed from any commercial game.</span>
+      <span id="fps"></span>
+    </footer>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>
